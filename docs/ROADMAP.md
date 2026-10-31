@@ -13,6 +13,20 @@ preserved fallback—not a prerequisite for unrelated OS capabilities.
 
 ## Current baseline
 
+**Active — [#62, opt-in engine-backed xwave](https://github.com/salvogendut/UDEKS/issues/62):**
+branch `graphics-xwave-ipc`, worktree `build/tasking-ipc`, based on merged
+`a7e4983`. [Three-increment plan and test disks](XWAVE-IPC.md).
+Contract/placement and runnable demo are implemented: surface profile 2 computes
+each row once, transfers authenticated chunks and atomically assembles private
+heights. VICE D71/D81 passes exact field/path output, cached move/resize,
+cover/uncover, close/restart and guards. SURFENG + XWAVEIPC + XDRAW fits; the
+client borrows 3/4, so XCLOCK cannot coexist with this combination. Default
+xwave/engine/kernel are unchanged. Next is live partial-row cancellation,
+service-loss recovery and native input qualification, then separate hardware
+acceptance—not an optimization or default cutover.
+The user accepted the runnable checkpoint and authorized commit/push and that
+next qualification increment; the manual platform was unspecified.
+
 **Engine service slices 1–3 automated qualification complete — [#60](https://github.com/salvogendut/UDEKS/issues/60):**
 branch `services-engine-ipc`, worktree `build/engine-ipc`. Disk-loaded
 ENGINE/ENGTEST exchange NOP and 1–8 wave samples using IPC, with authenticated

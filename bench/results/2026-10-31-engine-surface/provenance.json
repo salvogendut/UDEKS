@@ -1,0 +1,41 @@
+{
+  "base_commit": "a7e498320242c599f1ea39e448a758f061a1dfd9",
+  "branch": "graphics-xwave-ipc",
+  "kernel_sha256": {
+    "udeks-8502.bin": "24a06c7b21b4dba49d868716a486a779b1ed219c3039dbcf4c304d58dd1cb194",
+    "udeks-8502-panic-probe.bin": "bd4909e4c31a6e1576f59a270e7d70b8f53ba76c0151a152b12eeb29cc4dc70e",
+    "bitmap-hidden-sealed.bin": "be43a3cde0d28d811b76476426f9f634d8e69efb5c0aa51fa11e677fe1f54a7f"
+  },
+  "default_program_sha256": {
+    "ENGINE": "776b01e6f51748e4f84e3a3e27e77d6193c85bfb1c9c7850889b51540da211bc",
+    "ENGTEST": "7dde07d34fbb97ca39aaa853520610b2883b5bce97b17506f48abc71dcf1ccc5",
+    "XWAVE": "80e97883ff8b796501a4efae76f0bb0bcc3bbb8fc4bf513ab3a60a173e5c37f2"
+  },
+  "source_sha256": {
+    "user/services/engine/server.c": "0ef262beaf54a5b45966399f5d56b411e65a6d010b3b4312d6b623efbc20a429",
+    "user/services/engine/protocol.h": "7d30f178bfd8382cc3c8b6d55854f148674e361aa263c7a0e4b581652c0e5612",
+    "user/services/engine/surface.h": "edf7fc256927bca757a9ef509470ccd32491a9d2b3e8c58b37a8a0a56f652e60",
+    "user/services/engine/surface_server.c": "06a9947249a99903bbe66cd9554a26dbe67a39a7f0c3ee4a29d99d02b7038e23",
+    "user/lib/native_surface.c": "fee2d636a7d85b51640bba38912ed5733739eec5f5ba5230631572904b75b7e5",
+    "user/lib/native_ipc.c": "64ef54c0a3d4afea4f5e8992f2884f0ee65f7077ca5fc7b0f9e37229eb0f0c96",
+    "user/lib/native_console.c": "abdf51f38cdff58a854f989a94ae0c8607869770d1310bc723914b6757dbf3e3",
+    "user/lib/graphics_ipc.s": "f452dde879bc4f18f3a18572fc4b78b882712fd8bfc76a28106425035a7003ad",
+    "user/lib/graphics_request.s": "48c48a98ccace6ab8a9f6d048cb6dee829c628f61b8350ca86c979c7306ad067",
+    "user/lib/wave_paths.c": "a7b5bc03264fcbb2656c4220b90494363a33d4508f0e0ba1629127f037183c37",
+    "user/lib/native_console_entry.s": "1596ffe55291f144a48128308d0502c15eed3c4b4a88138f2d2e23b1cab91196",
+    "user/lib/native_graphics_entry.s": "9263efcff2f3adebdac3de5e28cd3c887993bd7b6a392da150d0064779200d75",
+    "user/bin/xwave_ipc.c": "d04d0e69a3001244c7018187f934eb8f37ac65c15f9695e6cdd384589a0ef0b8",
+    "user/include/udeks/native_surface.h": "97c06e919e1025017bf3080efce39bd504fbf547dc57516760499e816d1fd873",
+    "src/z80/worker.c": "dd45cf38a436e1d74b937b72319fc64bb386f9f37eb899ceee8f17f51947034f",
+    "mk/engine.mk": "5f5b48aa0a4a6b6ef61a45018236efad8d749bac2c32e3bcca3e2ddb59f8bdfd",
+    "tests/test_engine_surface.py": "3f0aae93398d4efd610eefe0bb3d7093135356637307c37c579c123ee50cf4ce",
+    "tests/fixtures/surface_ipc.c": "5d77f3a5b6ef8d531f43848ff5583fb41bef03429db1d505c37a4feaad0acf67",
+    "tools/build_native_console.py": "b5bd01069f3715ba65cf20973e638e47f53ea724955c27c46a5e251a74db608f",
+    "tools/build_graphical_example.py": "d56f439c7224d98fa6a920cc30315a9e252bc743135c271ee1afe241c660fd49",
+    "tools/build_surface_demo.py": "66dc3427fa48599d7d2e5966836a2630ec473b4a878886b313401d4f2b0f01e4",
+    "tools/surface_vice_probe.py": "fc16541b809072e996ce602dbbc815a795024bedd1cde9c150eb1d97727f4754",
+    "tools/record_surface_evidence.py": "dac51040e8512036bd6194ac298ac9cc55741a24f8051766838a6bfdaff15a0e"
+  },
+  "physical_c128": false,
+  "native_1986": false
+}

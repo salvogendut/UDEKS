@@ -1,0 +1,60 @@
+{
+  "format": "d71",
+  "physical_c128": false,
+  "input": "queued keyboard + temporary pointer getter injection, no physical input claim",
+  "disk_sha256": "539ccb71b8e33af7a20194f4766c5ef032e958b00f3bc3b300216e951e0e6dc6",
+  "records": [
+    {
+      "check": "initial",
+      "width": 176,
+      "height": 112,
+      "rows": 21,
+      "worker_jobs": 21,
+      "presents": 1
+    },
+    {
+      "check": "moved",
+      "width": 176,
+      "height": 112,
+      "rows": 21,
+      "worker_jobs": 21,
+      "presents": 1
+    },
+    {
+      "check": "resized",
+      "width": 256,
+      "height": 146,
+      "rows": 21,
+      "worker_jobs": 21,
+      "presents": 2
+    },
+    {
+      "check": "covered",
+      "width": 256,
+      "height": 146,
+      "rows": 21,
+      "worker_jobs": 21,
+      "presents": 2
+    },
+    {
+      "check": "uncovered",
+      "width": 256,
+      "height": 146,
+      "rows": 21,
+      "worker_jobs": 21,
+      "presents": 2
+    },
+    {
+      "check": "restart",
+      "width": 176,
+      "height": 112,
+      "rows": 21,
+      "worker_jobs": 21,
+      "presents": 1
+    }
+  ],
+  "program_sha256": {
+    "wave": "89b9c0f15ec3c56771ca26944b30a647baed4dac49415bdea7a97c872911da04",
+    "server": "1e6e192b24103bc2e6d3e38eb6230be5b44f112bcf192ce187e7c34944be799b"
+  }
+}

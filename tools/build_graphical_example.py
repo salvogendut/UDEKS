@@ -30,6 +30,8 @@ def main():
     parser.add_argument('--output', type=Path, default=ROOT/'build/generic-apps/example')
     parser.add_argument('--source', type=Path, action='append',
                         help='C translation unit; repeat for a multi-file program')
+    parser.add_argument('--assembly', type=Path, action='append', default=[],
+                        help='additional assembly translation unit')
     parser.add_argument('--name', default='HELLO', help='portable disk basename')
     parser.add_argument('--graphics-abi', type=int, choices=(9,10,11,12,13,14,15,16,17,20), default=9,
                         help='minimum request ABI; 10 resize, 11 worker calls, 12 retained paths, 13 bitmap tiles, 14 file I/O, 15 delta present, 16 PRG create, 17 held input, 20 packed bitmaps')
@@ -47,7 +49,8 @@ def main():
     if not re.fullmatch(r'[A-Z0-9_-]{1,12}',name): parser.error('invalid command name')
     sources=args.source or [ROOT/'user/examples/xhello.c']
     labels=[source.stem for source in sources]
-    if len(set(labels))!=len(labels) or set(labels)&{'entry','request'}:
+    all_labels=labels+[source.stem for source in args.assembly]
+    if len(set(all_labels))!=len(all_labels) or set(all_labels)&{'entry','request'}:
         parser.error('source basenames must be unique and not entry/request')
     exports=['_udeks_program_entry']+args.exports
     if args.source is None: exports.append('_hello_clicks')
@@ -63,7 +66,8 @@ def main():
     objects=[]
     for name,path in (('entry','user/lib/native_console_entry.s' if args.arguments else 'user/lib/native_graphics_entry.s'),
                       ('request','user/lib/graphics_request.s'),
-                      *((label,out/(label+'.s')) for label in labels)):
+                      *((label,out/(label+'.s')) for label in labels),
+                      *((source.stem,source.resolve()) for source in args.assembly)):
         obj=out/(name+'.o'); objects.append(str(obj))
         run('ca65','--cpu','6502','-I','src/8502','-D','UDEKS_GFX_ABI='+str(args.graphics_abi),
             '-o',str(obj),str(path))

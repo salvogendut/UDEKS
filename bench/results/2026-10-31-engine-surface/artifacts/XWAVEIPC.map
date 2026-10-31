@@ -1,0 +1,403 @@
+Modules list:
+-------------
+entry.o:
+    STARTUP           Offs=000000  Size=000003  Align=00001  Fill=0000
+request.o:
+    CODE              Offs=000000  Size=000054  Align=00001  Fill=0000
+    RODATA            Offs=000000  Size=000006  Align=00001  Fill=0000
+xwave_ipc.o:
+    CODE              Offs=000054  Size=0001D2  Align=00001  Fill=0000
+    RODATA            Offs=000006  Size=000009  Align=00001  Fill=0000
+    BSS               Offs=000000  Size=000683  Align=00001  Fill=0000
+wave_paths.o:
+    CODE              Offs=000226  Size=00038C  Align=00001  Fill=0000
+    BSS               Offs=000683  Size=0000C0  Align=00001  Fill=0000
+native_surface.o:
+    CODE              Offs=0005B2  Size=000319  Align=00001  Fill=0000
+    RODATA            Offs=00000F  Size=000010  Align=00001  Fill=0000
+    BSS               Offs=000743  Size=000039  Align=00001  Fill=0000
+native_ipc.o:
+    CODE              Offs=0008CB  Size=000445  Align=00001  Fill=0000
+    BSS               Offs=00077C  Size=00000B  Align=00001  Fill=0000
+graphics_ipc.o:
+    CODE              Offs=000D10  Size=000003  Align=00001  Fill=0000
+    BSS               Offs=000787  Size=000001  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(add.o):
+    CODE              Offs=000D13  Size=00001C  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(addysp.o):
+    CODE              Offs=000D2F  Size=00000E  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(aslax1.o):
+    CODE              Offs=000D3D  Size=000008  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(decax1.o):
+    CODE              Offs=000D45  Size=000007  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(decax6.o):
+    CODE              Offs=000D4C  Size=000007  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(decaxy.o):
+    CODE              Offs=000D53  Size=000009  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(icmp.o):
+    CODE              Offs=000D5C  Size=00002E  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incax1.o):
+    CODE              Offs=000D8A  Size=000007  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incax2.o):
+    CODE              Offs=000D91  Size=000007  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incax7.o):
+    CODE              Offs=000D98  Size=000005  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incax8.o):
+    CODE              Offs=000D9D  Size=000005  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incaxy.o):
+    CODE              Offs=000DA2  Size=00000B  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incsp1.o):
+    CODE              Offs=000DAD  Size=000007  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incsp2.o):
+    CODE              Offs=000DB4  Size=000016  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incsp3.o):
+    CODE              Offs=000DCA  Size=000005  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incsp4.o):
+    CODE              Offs=000DCF  Size=000005  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incsp7.o):
+    CODE              Offs=000DD4  Size=000005  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(ldai.o):
+    CODE              Offs=000DD9  Size=00000C  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(ldaxi.o):
+    CODE              Offs=000DE5  Size=00000D  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(ldaxsp.o):
+    CODE              Offs=000DF2  Size=000009  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(mul8.o):
+    CODE              Offs=000DFB  Size=00003A  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(or.o):
+    CODE              Offs=000E35  Size=000012  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(popptr1.o):
+    CODE              Offs=000E47  Size=00000E  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(pusha.o):
+    CODE              Offs=000E55  Size=000016  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(pushax.o):
+    CODE              Offs=000E6B  Size=00001A  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(pushwsp.o):
+    CODE              Offs=000E85  Size=00001C  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(shrax1.o):
+    CODE              Offs=000EA1  Size=000008  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(staspidx.o):
+    CODE              Offs=000EA9  Size=000016  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(sub.o):
+    CODE              Offs=000EBF  Size=000015  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(zeropage.o):
+    ZEROPAGE          Offs=000000  Size=00001A  Align=00001  Fill=0000
+
+
+Segment list:
+-------------
+Name                   Start     End    Size  Align
+----------------------------------------------------
+ZEROPAGE              000002  00001B  00001A  00001
+STARTUP               001000  001002  000003  00001
+CODE                  001003  001ED6  000ED4  00001
+RODATA                001ED7  001EF5  00001F  00001
+BSS                   001EF6  00267D  000788  00001
+
+
+Exports list by name:
+---------------------
+_gfx_request              00100C RLA    _gfx_sleep                001018 RLA    
+_gfx_yield                001029 RLA    _native_wave_failure      00256D RLA    
+_native_wave_height       002570 RLA    _native_wave_paths        002103 RLA    
+_native_wave_presents     00256C RLA    _native_wave_rows         00256B RLA    
+_native_wave_samples      001EF6 RLA    _native_wave_width        00256E RLA    
+_udeks_errno              00267D RLA    _udeks_graphical_main     00106B RLA    
+_udeks_graphics_record    00F359 REA    _udeks_ipc_close          001AAB RLA    
+_udeks_ipc_create         0018CE RLA    _udeks_ipc_lookup         0018E1 RLA    
+_udeks_ipc_receive        0019B1 RLA    _udeks_ipc_send           0018F4 RLA    
+_udeks_native_console_gate 001D13 RLA    _udeks_native_console_record 00F359 REA    
+_udeks_program_entry      001000 RLA    _udeks_surface_abort      00188D RLA    
+_udeks_surface_begin      0015B5 RLA    _udeks_surface_poll       00164B RLA    
+_udeks_wave_paths_begin   001229 RLA    _udeks_wave_paths_step    001370 RLA    
+_udeks_wave_projection_state 002579 RLA    addysp                    001D33 RLA    
+addysp1                   001D32 RLA    aslax1                    001D40 RLA    
+decax1                    001D48 RLA    decax6                    001D4F RLA    
+decaxy                    001D56 RLA    incax1                    001D8D RLA    
+incax2                    001D94 RLA    incax4                    001DA5 RLA    
+incax7                    001D9B RLA    incax8                    001DA0 RLA    
+incaxy                    001DA7 RLA    incsp1                    001DB0 RLA    
+incsp2                    001DBF RLA    incsp3                    001DCD RLA    
+incsp4                    001DD2 RLA    incsp7                    001DD7 RLA    
+ldaidx                    001DDC RLA    ldax0sp                   001DF5 RLA    
+ldaxi                     001DE8 RLA    ldaxysp                   001DF7 RLA    
+popptr1                   001E4A RLA    ptr1                      00000A RLZ    
+ptr4                      000010 RLZ    pusha                     001E5C RLA    
+pusha0                    001E70 RLA    pushax                    001E72 RLA    
+pushw0sp                  001E88 RLA    pushwysp                  001E8A RLA    
+regsave                   000006 RLZ    shrax1                    001EA4 RLA    
+sp                        000002 RLZ    sreg                      000004 RLZ    
+staspidx                  001EAC RLA    tmp1                      000012 RLZ    
+tosaddax                  001D18 RLA    tosicmp                   001D61 RLA    
+tosicmp0                  001D5F RLA    tosorax                   001E3A RLA    
+tossubax                  001EC4 RLA    tosumula0                 001DFE RLA    
+
+
+
+Exports list by value:
+----------------------
+sp                        000002 RLZ    sreg                      000004 RLZ    
+regsave                   000006 RLZ    ptr1                      00000A RLZ    
+ptr4                      000010 RLZ    tmp1                      000012 RLZ    
+_udeks_program_entry      001000 RLA    _gfx_request              00100C RLA    
+_gfx_sleep                001018 RLA    _gfx_yield                001029 RLA    
+_udeks_graphical_main     00106B RLA    _udeks_wave_paths_begin   001229 RLA    
+_udeks_wave_paths_step    001370 RLA    _udeks_surface_begin      0015B5 RLA    
+_udeks_surface_poll       00164B RLA    _udeks_surface_abort      00188D RLA    
+_udeks_ipc_create         0018CE RLA    _udeks_ipc_lookup         0018E1 RLA    
+_udeks_ipc_send           0018F4 RLA    _udeks_ipc_receive        0019B1 RLA    
+_udeks_ipc_close          001AAB RLA    _udeks_native_console_gate 001D13 RLA    
+tosaddax                  001D18 RLA    addysp1                   001D32 RLA    
+addysp                    001D33 RLA    aslax1                    001D40 RLA    
+decax1                    001D48 RLA    decax6                    001D4F RLA    
+decaxy                    001D56 RLA    tosicmp0                  001D5F RLA    
+tosicmp                   001D61 RLA    incax1                    001D8D RLA    
+incax2                    001D94 RLA    incax7                    001D9B RLA    
+incax8                    001DA0 RLA    incax4                    001DA5 RLA    
+incaxy                    001DA7 RLA    incsp1                    001DB0 RLA    
+incsp2                    001DBF RLA    incsp3                    001DCD RLA    
+incsp4                    001DD2 RLA    incsp7                    001DD7 RLA    
+ldaidx                    001DDC RLA    ldaxi                     001DE8 RLA    
+ldax0sp                   001DF5 RLA    ldaxysp                   001DF7 RLA    
+tosumula0                 001DFE RLA    tosorax                   001E3A RLA    
+popptr1                   001E4A RLA    pusha                     001E5C RLA    
+pusha0                    001E70 RLA    pushax                    001E72 RLA    
+pushw0sp                  001E88 RLA    pushwysp                  001E8A RLA    
+shrax1                    001EA4 RLA    staspidx                  001EAC RLA    
+tossubax                  001EC4 RLA    _native_wave_samples      001EF6 RLA    
+_native_wave_paths        002103 RLA    _native_wave_rows         00256B RLA    
+_native_wave_presents     00256C RLA    _native_wave_failure      00256D RLA    
+_native_wave_width        00256E RLA    _native_wave_height       002570 RLA    
+_udeks_wave_projection_state 002579 RLA    _udeks_errno              00267D RLA    
+_udeks_graphics_record    00F359 REA    _udeks_native_console_record 00F359 REA    
+
+
+
+Imports list:
+-------------
+_gfx_request (request.o):
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(21)
+_gfx_sleep (request.o):
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(22)
+_gfx_yield (request.o):
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(23)
+_native_wave_failure (xwave_ipc.o):
+    [linker generated]       
+_native_wave_height (xwave_ipc.o):
+    [linker generated]       
+_native_wave_paths (xwave_ipc.o):
+    [linker generated]       
+_native_wave_presents (xwave_ipc.o):
+    [linker generated]       
+_native_wave_rows (xwave_ipc.o):
+    [linker generated]       
+_native_wave_samples (xwave_ipc.o):
+    [linker generated]       
+_native_wave_width (xwave_ipc.o):
+    [linker generated]       
+_udeks_errno (graphics_ipc.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(13)
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(13)
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(16)
+_udeks_graphical_main (xwave_ipc.o):
+    entry.o                   user/lib/native_graphics_entry.s(3)
+_udeks_graphics_record (request.o):
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(20)
+_udeks_ipc_close (native_ipc.o):
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(18)
+_udeks_ipc_create (native_ipc.o):
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(14)
+_udeks_ipc_lookup (native_ipc.o):
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(15)
+_udeks_ipc_receive (native_ipc.o):
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(17)
+_udeks_ipc_send (native_ipc.o):
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(16)
+_udeks_native_console_gate (graphics_ipc.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(20)
+_udeks_native_console_record (graphics_ipc.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(19)
+_udeks_program_entry (entry.o):
+    [linker generated]       
+_udeks_surface_abort (native_surface.o):
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(19)
+_udeks_surface_begin (native_surface.o):
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(17)
+_udeks_surface_poll (native_surface.o):
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(18)
+_udeks_wave_paths_begin (wave_paths.o):
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(14)
+_udeks_wave_paths_step (wave_paths.o):
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(15)
+_udeks_wave_projection_state (wave_paths.o):
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(13)
+addysp (addysp.o):
+    incsp7.o                  runtime/incsp7.s(8)
+    incsp4.o                  runtime/incsp4.s(8)
+    incsp3.o                  runtime/incsp3.s(8)
+addysp1 (addysp.o):
+    sub.o                     runtime/sub.s(8)
+    or.o                      runtime/or.s(9)
+aslax1 (aslax1.o):
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+decax1 (decax1.o):
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(440)
+decax6 (decax6.o):
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+decaxy (decaxy.o):
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+incax1 (incax1.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+incax2 (incax2.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+incax4 (incaxy.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+incax7 (incax7.o):
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(282)
+incax8 (incax8.o):
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(440)
+incaxy (incaxy.o):
+    incax8.o                  runtime/incax8.s(8)
+    incax7.o                  runtime/incax7.s(8)
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+incsp1 (incsp1.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(440)
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(440)
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(282)
+incsp2 (incsp2.o):
+    staspidx.o                runtime/staspidx.s(8)
+    popptr1.o                 runtime/popptr1.s(8)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(440)
+incsp3 (incsp3.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+incsp4 (incsp4.o):
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+incsp7 (incsp7.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+ldaidx (ldai.o):
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(440)
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+ldax0sp (ldaxsp.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(440)
+ldaxi (ldaxi.o):
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+ldaxysp (ldaxsp.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+popptr1 (popptr1.o):
+    mul8.o                    runtime/mul8.s(9)
+ptr1 (zeropage.o):
+    staspidx.o                runtime/staspidx.s(9)
+    popptr1.o                 runtime/popptr1.s(9)
+    mul8.o                    runtime/mul8.s(10)
+    ldaxi.o                   runtime/ldaxi.s(8)
+    ldai.o                    runtime/ldai.s(8)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(11)
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(11)
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(11)
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(11)
+ptr4 (zeropage.o):
+    mul8.o                    runtime/mul8.s(10)
+pusha (pusha.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(440)
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(440)
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(282)
+pusha0 (pushax.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(440)
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(282)
+pushax (pushax.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(440)
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(282)
+pushw0sp (pushwsp.o):
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+pushwysp (pushwsp.o):
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+regsave (zeropage.o):
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(10)
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(10)
+shrax1 (shrax1.o):
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+sp (zeropage.o):
+    addysp.o                  runtime/addysp.s(8)
+    sub.o                     runtime/sub.s(9)
+    staspidx.o                runtime/staspidx.s(9)
+    pushwsp.o                 runtime/pushwsp.s(8)
+    pushax.o                  runtime/pushax.s(8)
+    pusha.o                   runtime/pusha.s(8)
+    popptr1.o                 runtime/popptr1.s(9)
+    or.o                      runtime/or.s(10)
+    ldaxsp.o                  runtime/ldaxsp.s(8)
+    incsp2.o                  runtime/incsp2.s(8)
+    incsp1.o                  runtime/incsp1.s(8)
+    icmp.o                    runtime/icmp.s(9)
+    add.o                     runtime/add.s(12)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(10)
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(10)
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(10)
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(10)
+sreg (zeropage.o):
+    icmp.o                    runtime/icmp.s(9)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(10)
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(10)
+staspidx (staspidx.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(440)
+tmp1 (zeropage.o):
+    staspidx.o                runtime/staspidx.s(9)
+    shrax1.o                  runtime/shrax1.s(8)
+    or.o                      runtime/or.s(10)
+    incaxy.o                  runtime/incaxy.s(8)
+    decaxy.o                  runtime/decaxy.s(8)
+    aslax1.o                  runtime/aslax1.s(8)
+    add.o                     runtime/add.s(12)
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(11)
+tosaddax (add.o):
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+tosicmp (icmp.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+tosicmp0 (icmp.o):
+    native_surface.o          /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_surface.s(440)
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+tosorax (or.o):
+    native_ipc.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/native_ipc.s(659)
+tossubax (sub.o):
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+tosumula0 (mul8.o):
+    wave_paths.o              /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/wave_paths.s(452)
+    xwave_ipc.o               /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/client/xwave_ipc.s(282)
+

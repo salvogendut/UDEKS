@@ -21,6 +21,10 @@ Read the [dedication](DEDICATION.md).
 
 **[Roadmap](docs/ROADMAP.md)** · **[Documentation](docs/README.md)** · **[Build guide](docs/BUILDING.md)**
 
+Current feature branch: [opt-in engine-backed xwave](docs/XWAVE-IPC.md) uses
+copied IPC to a disk-loaded Z80 service. Separate test disks preserve normal
+xwave; the guide documents the extra task-space cost and acceptance checklist.
+
 Normal boot now loads the [time service from disk](abi/services.md#coherent-boot-integration-and-manual-acceptance).
 `/etc/rc` invokes `svc load /TIME.SVC`; `svc status`, `svc stop` and `svc load`
 manage its lifetime independently of the scheduler. This is the first service

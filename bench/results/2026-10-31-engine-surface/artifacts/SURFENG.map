@@ -1,0 +1,272 @@
+Modules list:
+-------------
+entry.o:
+    CODE              Offs=000000  Size=000003  Align=00001  Fill=0000
+    STARTUP           Offs=000000  Size=000027  Align=00001  Fill=0000
+program.o:
+    CODE              Offs=000003  Size=000509  Align=00001  Fill=0000
+    RODATA            Offs=000000  Size=000007  Align=00001  Fill=0000
+    BSS               Offs=000000  Size=000042  Align=00001  Fill=0000
+/var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/runtime.lib(runtime.o):
+    CODE              Offs=00050C  Size=000175  Align=00001  Fill=0000
+    BSS               Offs=000042  Size=000004  Align=00001  Fill=0000
+/var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/runtime.lib(ipc.o):
+    CODE              Offs=000681  Size=000445  Align=00001  Fill=0000
+    BSS               Offs=000046  Size=00000B  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(addysp.o):
+    CODE              Offs=000AC6  Size=00000E  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(icmp.o):
+    CODE              Offs=000AD4  Size=00002E  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incax1.o):
+    CODE              Offs=000B02  Size=000007  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incax2.o):
+    CODE              Offs=000B09  Size=000007  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incax8.o):
+    CODE              Offs=000B10  Size=000005  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incaxy.o):
+    CODE              Offs=000B15  Size=00000B  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incsp1.o):
+    CODE              Offs=000B20  Size=000007  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incsp2.o):
+    CODE              Offs=000B27  Size=000016  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incsp3.o):
+    CODE              Offs=000B3D  Size=000005  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incsp4.o):
+    CODE              Offs=000B42  Size=000005  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(incsp7.o):
+    CODE              Offs=000B47  Size=000005  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(ldaxsp.o):
+    CODE              Offs=000B4C  Size=000009  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(or.o):
+    CODE              Offs=000B55  Size=000012  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(pusha.o):
+    CODE              Offs=000B67  Size=000016  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(pushax.o):
+    CODE              Offs=000B7D  Size=00001A  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(pushwsp.o):
+    CODE              Offs=000B97  Size=00001C  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(staspidx.o):
+    CODE              Offs=000BB3  Size=000016  Align=00001  Fill=0000
+/usr/share/cc65/lib/none.lib(zeropage.o):
+    ZEROPAGE          Offs=000000  Size=00001A  Align=00001  Fill=0000
+
+
+Segment list:
+-------------
+Name                   Start     End    Size  Align
+----------------------------------------------------
+ZEROPAGE              000002  00001B  00001A  00001
+STARTUP               001000  001026  000027  00001
+CODE                  001027  001BEF  000BC9  00001
+RODATA                001BF0  001BF6  000007  00001
+BSS                   001BF7  001C47  000051  00001
+
+
+Exports list by name:
+---------------------
+_engine_server_error      001BF8 RLA    _engine_server_handle     001BFB RLA    
+_engine_server_jobs       001BF9 RLA    _engine_server_state      001BF7 RLA    
+_udeks_errno              001C39 RLA    _udeks_ipc_close          001885 RLA    
+_udeks_ipc_create         0016A8 RLA    _udeks_ipc_receive        00178B RLA    
+_udeks_ipc_send           0016CE RLA    _udeks_native_console_gate 001027 RLA    
+_udeks_native_console_record 00F359 REA    _udeks_native_request_version 00159D RLA    
+_udeks_program_entry      001000 RLA    _udeks_program_main       00102A RLA    
+_udeks_sleep              001533 RLA    addysp                    001AEE RLA    
+addysp1                   001AED RLA    incax1                    001B29 RLA    
+incax2                    001B30 RLA    incax4                    001B3C RLA    
+incax8                    001B37 RLA    incaxy                    001B3E RLA    
+incsp1                    001B47 RLA    incsp2                    001B56 RLA    
+incsp3                    001B64 RLA    incsp4                    001B69 RLA    
+incsp7                    001B6E RLA    ldax0sp                   001B73 RLA    
+ldaxysp                   001B75 RLA    ptr1                      00000A RLZ    
+pusha                     001B92 RLA    pusha0                    001BA6 RLA    
+pushax                    001BA8 RLA    pushwysp                  001BC0 RLA    
+sp                        000002 RLZ    sreg                      000004 RLZ    
+staspidx                  001BDA RLA    tmp1                      000012 RLZ    
+tosicmp                   001AFD RLA    tosicmp0                  001AFB RLA    
+tosorax                   001B7E RLA    
+
+
+Exports list by value:
+----------------------
+sp                        000002 RLZ    sreg                      000004 RLZ    
+ptr1                      00000A RLZ    tmp1                      000012 RLZ    
+_udeks_program_entry      001000 RLA    _udeks_native_console_gate 001027 RLA    
+_udeks_program_main       00102A RLA    _udeks_sleep              001533 RLA    
+_udeks_native_request_version 00159D RLA    _udeks_ipc_create         0016A8 RLA    
+_udeks_ipc_send           0016CE RLA    _udeks_ipc_receive        00178B RLA    
+_udeks_ipc_close          001885 RLA    addysp1                   001AED RLA    
+addysp                    001AEE RLA    tosicmp0                  001AFB RLA    
+tosicmp                   001AFD RLA    incax1                    001B29 RLA    
+incax2                    001B30 RLA    incax8                    001B37 RLA    
+incax4                    001B3C RLA    incaxy                    001B3E RLA    
+incsp1                    001B47 RLA    incsp2                    001B56 RLA    
+incsp3                    001B64 RLA    incsp4                    001B69 RLA    
+incsp7                    001B6E RLA    ldax0sp                   001B73 RLA    
+ldaxysp                   001B75 RLA    tosorax                   001B7E RLA    
+pusha                     001B92 RLA    pusha0                    001BA6 RLA    
+pushax                    001BA8 RLA    pushwysp                  001BC0 RLA    
+staspidx                  001BDA RLA    _engine_server_state      001BF7 RLA    
+_engine_server_error      001BF8 RLA    _engine_server_jobs       001BF9 RLA    
+_engine_server_handle     001BFB RLA    _udeks_errno              001C39 RLA    
+_udeks_native_console_record 00F359 REA    
+
+
+Imports list:
+-------------
+_engine_server_error (program.o):
+    [linker generated]       
+_engine_server_handle (program.o):
+    [linker generated]       
+_engine_server_jobs (program.o):
+    [linker generated]       
+_engine_server_state (program.o):
+    [linker generated]       
+_udeks_errno (runtime.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(13)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(13)
+_udeks_ipc_close (ipc.o):
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(19)
+_udeks_ipc_create (ipc.o):
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(16)
+_udeks_ipc_receive (ipc.o):
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(18)
+_udeks_ipc_send (ipc.o):
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(17)
+_udeks_native_console_gate (entry.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(20)
+    runtime.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/runtime.s(16)
+_udeks_native_console_record (entry.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(19)
+    runtime.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/runtime.s(15)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(21)
+_udeks_native_request_version (runtime.o):
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(20)
+_udeks_program_entry (entry.o):
+    [linker generated]       
+_udeks_program_main (program.o):
+    entry.o                   user/lib/native_console_entry.s(8)
+_udeks_sleep (runtime.o):
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(15)
+addysp (addysp.o):
+    incsp7.o                  runtime/incsp7.s(8)
+    incsp4.o                  runtime/incsp4.s(8)
+    incsp3.o                  runtime/incsp3.s(8)
+addysp1 (addysp.o):
+    or.o                      runtime/or.s(9)
+incax1 (incax1.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+incax2 (incax2.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+incax4 (incaxy.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+incax8 (incax8.o):
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+incaxy (incaxy.o):
+    incax8.o                  runtime/incax8.s(8)
+incsp1 (incsp1.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    runtime.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/runtime.s(245)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+incsp2 (incsp2.o):
+    staspidx.o                runtime/staspidx.s(8)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    runtime.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/runtime.s(245)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+incsp3 (incsp3.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    runtime.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/runtime.s(245)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+incsp4 (incsp4.o):
+    runtime.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/runtime.s(245)
+incsp7 (incsp7.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+ldax0sp (ldaxsp.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    runtime.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/runtime.s(245)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+ldaxysp (ldaxsp.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+ptr1 (zeropage.o):
+    staspidx.o                runtime/staspidx.s(9)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(11)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(11)
+pusha (pusha.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    runtime.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/runtime.s(245)
+    runtime.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/runtime.s(245)
+    runtime.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/runtime.s(245)
+    runtime.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/runtime.s(245)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+    entry.o                   user/lib/native_console_entry.s(8)
+pusha0 (pushax.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+pushax (pushax.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    runtime.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/runtime.s(245)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+pushwysp (pushwsp.o):
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+sp (zeropage.o):
+    addysp.o                  runtime/addysp.s(8)
+    staspidx.o                runtime/staspidx.s(9)
+    pushwsp.o                 runtime/pushwsp.s(8)
+    pushax.o                  runtime/pushax.s(8)
+    pusha.o                   runtime/pusha.s(8)
+    or.o                      runtime/or.s(10)
+    ldaxsp.o                  runtime/ldaxsp.s(8)
+    incsp2.o                  runtime/incsp2.s(8)
+    incsp1.o                  runtime/incsp1.s(8)
+    icmp.o                    runtime/icmp.s(9)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(10)
+    runtime.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/runtime.s(10)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(10)
+sreg (zeropage.o):
+    icmp.o                    runtime/icmp.s(9)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(10)
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(10)
+staspidx (staspidx.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+tmp1 (zeropage.o):
+    staspidx.o                runtime/staspidx.s(9)
+    or.o                      runtime/or.s(10)
+    incaxy.o                  runtime/incaxy.s(8)
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(11)
+tosicmp (icmp.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+tosicmp0 (icmp.o):
+    program.o                 /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/program.s(648)
+tosorax (or.o):
+    ipc.o                     /var/home/salvogendut/Dev/UDEKS/build/tasking-ipc/build/engine-surface/server/ipc.s(659)
+

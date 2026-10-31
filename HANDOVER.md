@@ -6,7 +6,49 @@ as the current priority list. The [roadmap](docs/ROADMAP.md) now sets the next
 feature milestones; [PLAN.md](docs/PLAN.md) remains the architecture and ADR
 0007 remains authoritative about the resident-core boundary.
 
-## Current handoff — integrated REU bitmap backend, 2026-10-09
+## Current handoff — opt-in IPC surface app, 2026-10-31
+
+Issue [#62](https://github.com/salvogendut/UDEKS/issues/62), branch
+`graphics-xwave-ipc`, worktree `build/tasking-ipc`. The user authorized this
+feature after a fetch revealed that IPC #59 and engine #61 were already merged;
+the local root main and older handover had been stale. Base is `a7e4983`.
+Do not repeat those milestones. The user accepted the runnable checkpoint
+("looks ok") and authorized commit/push plus the cancellation/recovery increment.
+The manual platform was unspecified; no physical-C128 acceptance is inferred.
+No PR/merge is requested yet.
+
+[Plan, limits and manual test](docs/XWAVE-IPC.md),
+[surface contract](abi/engine-surface.md),
+[preserved evidence/disks](bench/results/2026-10-31-engine-surface/README.md).
+
+- First two increments implemented: optional SURFENG (surface profile 2 plus
+  v1 NOP/STOP/ACK) and XWAVEIPC. Normal ENGINE and XWAVE binaries unchanged.
+- Async private C client: at most one transport call per poll, total 600 polls
+  per row, window events between polls, no accepted-job replay or fallback.
+  Four authenticated chunks assemble privately; only a complete closed row
+  reaches the height cache. Server snapshots once per row before another syscall.
+- Placement: SURFENG 4,017 disk / 3,063 image / 81 BSS, fits ordinary 5.
+  XWAVEIPC 5,106 disk / 3,830 image / 1,928 BSS, requires joined 3/4. Only a
+  slot-6 peer fits alongside; use XDRAW, **not XCLOCK**. Close the wave before
+  ENGTEST control commands. SURFENG is silent and replaces the `engine` endpoint.
+- VICE 3.10 D71/1571 and D81/1581 pass exact heights/paths, 21 jobs per launch,
+  move/resize/cover/uncover without recomputation, code/stack guards, missing
+  service, graceful stop/restart and final endpoint/queue cleanup. Pointer
+  getter injection is harness-only, not physical input qualification.
+- Normal/panic/hidden kernels and default engine/client/wave hashes match the
+  recorded baseline. Host tests plus boot, layout, placement and real-6502 IPC
+  gates pass. Host faults cover every chunk, abort phases, timeout and no replay.
+- **Next:** real partial-row CANCEL/service-loss/replacement recovery, actual
+  keyboard/pointer coexistence under 1986, then separate hardware acceptance.
+  Do not claim those from the happy-path VICE or host tests.
+
+Use `distrobox-enter my-distrobox -- make engine-surface-demo` in this Fedora
+worktree; upstream AGENTS notes also describe a different Debian machine.
+Host probes: `python3 tools/surface_vice_probe.py --format d81` (or d71).
+Disks: `build/tasking-ipc/build/engine-surface/demo/udeks-surface.d71/.d81`
+relative to root. No root published disk or user screenshot is modified.
+
+## Previous handoff — integrated REU bitmap backend, 2026-10-09
 
 The user asked to commit/push and continue. The owned-store checkpoint is
 committed/pushed as **`3cb8ae0`**, `graphics-reu`, worktree `build/graphics-reu`.

@@ -36,3 +36,20 @@ engine-lifecycle-peer:
 engine-bounds-client:
 	$(PYTHON) tools/build_native_console.py --counted-output-only --source bench/engine/bounds_client.c --name ENGBOUND --output build/engine/bounds \
 		--export _engine_bounds_state --export _engine_bounds_error --export _engine_bounds_checks
+
+# Optional surface service/client: never replaces ENGINE.BIN or XWAVE.BIN.
+.PHONY: engine-surface-programs
+engine-surface-programs:
+	$(PYTHON) tools/build_native_console.py --static-locals --no-output \
+		--source user/services/engine/surface_server.c --name SURFENG --output build/engine-surface/server \
+		--export _engine_server_state --export _engine_server_error --export _engine_server_jobs --export _engine_server_handle
+	$(PYTHON) tools/build_graphical_example.py --static-locals --graphics-abi 12 \
+		--source user/bin/xwave_ipc.c --source user/lib/wave_paths.c \
+		--source user/lib/native_surface.c --source user/lib/native_ipc.c --assembly user/lib/graphics_ipc.s \
+		--name XWAVEIPC --output build/engine-surface/client \
+		--export _native_wave_samples --export _native_wave_paths --export _native_wave_rows \
+		--export _native_wave_presents --export _native_wave_failure --export _native_wave_width --export _native_wave_height
+
+.PHONY: engine-surface-demo
+engine-surface-demo: boot engine-programs engine-surface-programs
+	$(PYTHON) tools/build_surface_demo.py

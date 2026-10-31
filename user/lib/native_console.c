@@ -56,6 +56,7 @@ unsigned char udeks_native_request(unsigned char operation, unsigned char fd,
 }
 #define request udeks_native_request
 
+#ifndef UDEKS_NATIVE_NO_OUTPUT
 unsigned char udeks_write_bytes(unsigned char fd, const unsigned char *buffer,
                                unsigned char count)
 {
@@ -92,6 +93,7 @@ unsigned char udeks_write(unsigned char fd, const unsigned char *text)
 }
 
 #endif
+#endif /* UDEKS_NATIVE_NO_OUTPUT */
 unsigned char udeks_sleep(unsigned int ticks)
 {
     unsigned char result;

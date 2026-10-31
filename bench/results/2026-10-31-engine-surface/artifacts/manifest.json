@@ -1,0 +1,168 @@
+{
+  "scope": "opt-in surface programs; unchanged kernel and default xwave",
+  "programs": {
+    "SURFENG": {
+      "sha256": "1e6e192b24103bc2e6d3e38eb6230be5b44f112bcf192ce187e7c34944be799b",
+      "file": 4017,
+      "image": 3063,
+      "bss": 81,
+      "ordinary": [
+        3,
+        5
+      ],
+      "joined": [
+        3,
+        5
+      ]
+    },
+    "XWAVEIPC": {
+      "sha256": "89b9c0f15ec3c56771ca26944b30a647baed4dac49415bdea7a97c872911da04",
+      "file": 5106,
+      "image": 3830,
+      "bss": 1928,
+      "ordinary": [],
+      "joined": [
+        3
+      ]
+    },
+    "ENGTEST": {
+      "sha256": "7dde07d34fbb97ca39aaa853520610b2883b5bce97b17506f48abc71dcf1ccc5",
+      "file": 4536,
+      "image": 3656,
+      "bss": 43,
+      "ordinary": [
+        3
+      ],
+      "joined": [
+        3
+      ]
+    }
+  },
+  "launch_orders": [
+    {
+      "order": [
+        "SURFENG",
+        "XWAVEIPC",
+        "XDRAW"
+      ],
+      "allocations": {
+        "SURFENG": [
+          5
+        ],
+        "XWAVEIPC": [
+          3,
+          4
+        ],
+        "XDRAW": [
+          6
+        ]
+      }
+    },
+    {
+      "order": [
+        "SURFENG",
+        "XDRAW",
+        "XWAVEIPC"
+      ],
+      "allocations": {
+        "SURFENG": [
+          5
+        ],
+        "XDRAW": [
+          6
+        ],
+        "XWAVEIPC": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "order": [
+        "XWAVEIPC",
+        "SURFENG",
+        "XDRAW"
+      ],
+      "allocations": {
+        "XWAVEIPC": [
+          3,
+          4
+        ],
+        "SURFENG": [
+          5
+        ],
+        "XDRAW": [
+          6
+        ]
+      }
+    },
+    {
+      "order": [
+        "XWAVEIPC",
+        "XDRAW",
+        "SURFENG"
+      ],
+      "allocations": {
+        "XWAVEIPC": [
+          3,
+          4
+        ],
+        "XDRAW": [
+          6
+        ],
+        "SURFENG": [
+          5
+        ]
+      }
+    },
+    {
+      "order": [
+        "XDRAW",
+        "SURFENG",
+        "XWAVEIPC"
+      ],
+      "allocations": {
+        "XDRAW": [
+          6
+        ],
+        "SURFENG": [
+          5
+        ],
+        "XWAVEIPC": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "order": [
+        "XDRAW",
+        "XWAVEIPC",
+        "SURFENG"
+      ],
+      "allocations": {
+        "XDRAW": [
+          6
+        ],
+        "XWAVEIPC": [
+          3,
+          4
+        ],
+        "SURFENG": [
+          5
+        ]
+      }
+    }
+  ],
+  "limits": "xwaveipc borrows slots 3/4; surfeng uses 5; only a slot-6 peer fits. Close xwaveipc before engtest --stop.",
+  "disks": {
+    "d71": {
+      "source_sha256": "e581eed9610fa73a19980b09fe97de17dbf19d6c46d31e46e6c17b4288b61af4",
+      "sha256": "539ccb71b8e33af7a20194f4766c5ef032e958b00f3bc3b300216e951e0e6dc6"
+    },
+    "d81": {
+      "source_sha256": "b92e82069dc40204f662ccbb3caca81a88999456e0bcab5ecbf38a52c41645c2",
+      "sha256": "f350db444f853b0bb5263f184962383ae2944c416aa56348c7f4314639c6530f"
+    }
+  }
+}
