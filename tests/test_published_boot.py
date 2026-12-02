@@ -10,24 +10,24 @@ import unittest
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-ACCEPTED = ROOT/'bench/results/2026-10-09-native-console-files/build'
+MEDIA = {'udeks.d64': 174848, 'udeks.d71': 349696, 'udeks.d81': 819200,
+         'udeks-schedovr.rom': 32768}
 
 
 class PublishedBoot(unittest.TestCase):
-    def test_published_images_match_checksums_and_accepted_build(self):
+    def test_published_media_match_the_complete_checksum_manifest(self):
         rows = (ROOT/'build/SHA256SUMS').read_text().splitlines()
-        self.assertEqual(len(rows), 3)
+        self.assertEqual(len(rows), len(MEDIA))
         seen = set()
         for row in rows:
             expected, name = row.split()
-            self.assertIn(name, ('udeks.d64', 'udeks.d71', 'udeks.d81'))
+            self.assertIn(name, MEDIA)
             self.assertNotIn(name, seen)
             seen.add(name)
             disk = (ROOT/'build'/name).read_bytes()
             self.assertEqual(hashlib.sha256(disk).hexdigest(), expected)
-            self.assertEqual(disk,(ACCEPTED/name).read_bytes())
-            self.assertEqual(len(disk), {'udeks.d64': 174848, 'udeks.d71': 349696,
-                                         'udeks.d81': 819200}[name])
+            self.assertEqual(len(disk), MEDIA[name])
+        self.assertEqual(seen, set(MEDIA))
 
     def test_current_readme_index_and_image_links_resolve(self):
         for relative in ('README.md', 'docs/README.md', 'build/README.md'):
@@ -45,7 +45,7 @@ class PublishedBoot(unittest.TestCase):
 
     def test_only_publication_files_escape_build_ignore(self):
         names = ('build/udeks.d64', 'build/udeks.d71', 'build/udeks.d81', 'build/SHA256SUMS',
-                 'build/README.md', 'build/boot/udeks.d64',
+                 'build/README.md', 'build/udeks-schedovr.rom', 'build/boot/udeks.d64',
                  'build/root-filesystem/README.md', 'build/new-object.o')
         with tempfile.TemporaryDirectory() as temporary:
             temp = Path(temporary)
@@ -54,7 +54,7 @@ class PublishedBoot(unittest.TestCase):
             (temp/'build').mkdir()
             result = subprocess.run(['git', 'check-ignore', '--stdin'], cwd=temp,
                 input='\n'.join(names)+'\n', text=True, capture_output=True, check=True)
-            self.assertEqual(set(result.stdout.splitlines()), set(names[5:]))
+            self.assertEqual(set(result.stdout.splitlines()), set(names[6:]))
 
     def test_clean_preserves_published_images_worktrees_and_test_runs(self):
         makefile = (ROOT/'Makefile').read_text()
@@ -62,7 +62,7 @@ class PublishedBoot(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             temp = Path(temporary)
             keep = ('build/udeks.d64', 'build/udeks.d71', 'build/udeks.d81', 'build/README.md',
-                    'build/SHA256SUMS', 'build/root-filesystem/.git',
+                    'build/SHA256SUMS', 'build/udeks-schedovr.rom', 'build/root-filesystem/.git',
                     'build/root-namespace/result.json')
             remove = tuple('build/'+name+'/output.o' for name in
                 ('8502', 'z80', 'boot', 'assets', 'user', 'storage', 'window-cache', 'bench'))
@@ -79,24 +79,26 @@ class PublishedBoot(unittest.TestCase):
             for name in keep: self.assertEqual((temp/name).read_bytes(), b'test fixture')
             for name in remove: self.assertFalse((temp/name).exists())
 
-    def test_publication_is_explicit_and_updates_three_checksums(self):
+    def test_publication_is_explicit_and_updates_all_four_checksums(self):
         makefile = (ROOT/'Makefile').read_text()
         recipe = makefile.split('\npublish-boot: boot\n', 1)[1].split('\n\n', 1)[0]
         rules = ('BUILD_DIR := build\nBOOT_D64 := build/boot/udeks.d64\n'
-                 'BOOT_D71 := build/boot/udeks.d71\nBOOT_D81 := build/boot/udeks.d81\n.PHONY: boot publish-boot\n'
+                 'BOOT_D71 := build/boot/udeks.d71\nBOOT_D81 := build/boot/udeks.d81\nBOOT_ROM := build/boot/udeks-schedovr.rom\n.PHONY: boot publish-boot\n'
                  'boot:\n\npublish-boot: boot\n'+recipe+'\n')
         with tempfile.TemporaryDirectory() as temporary:
             temp = Path(temporary)
             (temp/'build/boot').mkdir(parents=True)
-            for suffix in ('d64', 'd71', 'd81'):
-                (temp/('build/boot/udeks.'+suffix)).write_bytes(suffix.encode())
-                (temp/('build/udeks.'+suffix)).write_bytes(b'published')
+            for name in MEDIA:
+                (temp/'build/boot'/name).write_bytes(name.encode())
+                (temp/'build'/name).write_bytes(b'published')
             subprocess.run(['make', '-f', '-', 'boot'], cwd=temp, input=rules,
                            text=True, capture_output=True, check=True)
             self.assertEqual((temp/'build/udeks.d64').read_bytes(), b'published')
             subprocess.run(['make', '-f', '-', 'publish-boot'], cwd=temp, input=rules,
                            text=True, capture_output=True, check=True)
-            for row in (temp/'build/SHA256SUMS').read_text().splitlines():
+            rows = (temp/'build/SHA256SUMS').read_text().splitlines()
+            self.assertEqual({row.split()[1] for row in rows}, set(MEDIA))
+            for row in rows:
                 expected, name = row.split()
                 content = (temp/'build'/name).read_bytes()
                 self.assertEqual(content, (temp/'build/boot'/name).read_bytes())

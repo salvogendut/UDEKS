@@ -128,13 +128,46 @@ gateway_image_end:
         .assert gateway_image_end-gateway_image <= $0300, error, "stage-1 gateway exceeds boot reservation"
         .assert gateway_image_end <= $1fbb, error, "stage-1 gateway overlaps the secondary loader"
 
+.ifdef U36_SCHEDOVR
+        .include "schedovr-id.inc"
+        ; This companion disk can also boot without its matching U36. Keep
+        ; the ordinary KERNAL preload reachable while probing the ROM.
+rom_key: .byte U36_BUILD_KEY
+try_secondary_rom:
+        sta MMU_CR
+        ldx #3
+:       lda $800a,x
+        cmp rom_key,x
+        bne use_disk
+        dex
+        bpl :-
+        jmp $800e                  ; ROM returns to stage 0, restoring CR from Y
+secondary_load_failed:
+        lda #$0d
+        rts
+        .assert * <= $1fbb, lderror, "U36 probe overlaps the native preload entry"
+        .assert U36_LOAD = SECONDARY_PAYLOAD_LOAD .and U36_END = SECONDARY_PAYLOAD_END, error, "U36 and native secondary ranges differ"
+.endif
+
         ; Called by stage 0 while the inherited KERNAL jump table is still
         ; mapped. LOAD relocates SCHEDOVR into bank 1; UDEKS never calls the
         ; KERNAL again after this routine returns.
+.ifdef U36_SCHEDOVR
+        .res $03bb - (* - start), 0
+.else
         .segment "PRELOAD"
+.endif
 secondary_payload_load:
+.ifdef U36_SCHEDOVR
+        ldy MMU_CR
+        lda #$17
+        jmp try_secondary_rom
+use_disk:
+        sty MMU_CR
+.else
         lda #$ff
         jsr $ff90                   ; SETMSG: show secondary-load progress/errors
+.endif
         lda #scheduler_name_end-scheduler_name
         ldx #<scheduler_name
         ldy #>scheduler_name
@@ -144,10 +177,12 @@ secondary_payload_load:
         jsr $ff68                   ; SETBNK
         lda #$00
         ldx $ba                     ; preserve the device that booted us
+.ifndef U36_SCHEDOVR               ; companion is entered by native disk BOOT
         cpx #$08
         bcs :+
         ldx #$08
 :
+.endif
         ldy #$00                    ; relocation load
         jsr $ffba                   ; SETLFS
         lda #$00                    ; LOAD, not VERIFY
@@ -162,9 +197,11 @@ secondary_payload_load:
         bne secondary_load_failed
         lda #$00
         rts
+.ifndef U36_SCHEDOVR
 secondary_load_failed:
         lda #$0d
         rts
+.endif
 scheduler_name:
         .byte "SCHEDOVR"
 scheduler_name_end:

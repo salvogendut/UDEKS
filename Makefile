@@ -154,6 +154,8 @@ STAGE1_BIN := $(BUILD_BOOT)/stage1.bin
 BOOT_D71 := $(BUILD_BOOT)/udeks.d71
 BOOT_D64 := $(BUILD_BOOT)/udeks.d64
 BOOT_D81 := $(BUILD_BOOT)/udeks.d81
+U36_DIR := $(BUILD_DIR)/u36
+BOOT_ROM := $(BUILD_BOOT)/udeks-schedovr.rom
 IEC_DIRECTORY_PRG := $(BUILD_IEC_DIRECTORY)/iec-directory.prg
 TASK_EXIT_PROBE_D71 := $(BUILD_BOOT)/udeks-task-exit-probe.d71
 TASK_EXIT_PROBE_D64 := $(BUILD_BOOT)/udeks-task-exit-probe.d64
@@ -275,9 +277,9 @@ $(BUILD_DIR)/disk-exec/test.d71: $(BOOT_D71) $(USER_COWSAY_UDEX) tools/disk_exec
 	iec-probe iec-vice-probe \
 	reloc-fixtures reloc-probe graphical-example console-example generic-launch-probe console-apps-probe check doctor clean help
 
-all: 8502 z80 z80-asm
+all: 8502 z80 z80-asm boot
 
-boot: $(BOOT_D71) $(BOOT_D64) $(BOOT_D81)
+boot: $(BOOT_D71) $(BOOT_D64) $(BOOT_D81) $(BOOT_ROM)
 
 $(BOOT_D81): $(BOOT_D71) tools/build_d81.py tools/build_d71.py
 	$(PYTHON) tools/build_d81.py $< $@
@@ -288,7 +290,8 @@ publish-boot: boot
 	cp $(BOOT_D64) $(BUILD_DIR)/udeks.d64
 	cp $(BOOT_D71) $(BUILD_DIR)/udeks.d71
 	cp $(BOOT_D81) $(BUILD_DIR)/udeks.d81
-	cd $(BUILD_DIR) && sha256sum udeks.d64 udeks.d71 udeks.d81 > SHA256SUMS
+	cp $(BOOT_ROM) $(BUILD_DIR)/udeks-schedovr.rom
+	cd $(BUILD_DIR) && sha256sum udeks.d64 udeks.d71 udeks.d81 udeks-schedovr.rom > SHA256SUMS
 
 # Standalone native-bus qualification, deliberately not linked into the
 # resident kernel before its storage-service placement is frozen.
@@ -2221,7 +2224,7 @@ $(BUILD_BOOT)/stage1.o: src/boot/stage1.s $(STAGE1_GATEWAY_BIN) \
 $(STAGE1_BIN): $(BUILD_BOOT)/stage1.o cfg/8502-stage1.cfg
 	$(LD65) -C cfg/8502-stage1.cfg -o $@ $<
 
-$(BOOT_D71) $(BOOT_D64) &: $(STAGE0_BIN) $(STAGE1_BIN) $(KERNEL_BIN) \
+$(BOOT_D71) $(BOOT_D64) &: $(STAGE0_BIN) $(U36_DIR)/stage1.bin $(KERNEL_BIN) \
 		$(BOOT_DELIVERY_BIN) \
 		$(CRT0_BIN) $(PROBE_BIN) $(SCHEDULER_BIN) $(CAPABILITY_BIN) \
 		$(CAPABILITY_INSTALLER_BIN) $(BOOT_CONSOLE_BIN) \
@@ -2238,7 +2241,7 @@ $(BOOT_D71) $(BOOT_D64) &: $(STAGE0_BIN) $(STAGE1_BIN) $(KERNEL_BIN) \
 		tools/build_d71.py tools/build_d81.py bench/iec-directory/hello.txt $(BOOT_RC) $(SERVICE_BOOT_FILES) $(USER_SYSINFO_UDEX) \
 		$(USER_XCLOCK_UDEX) $(USER_XWAVE_UDEX) $(USER_XCALC_UDEX) $(USER_XDRAW_UDEX) $(USER_XSPRDEF_UDEX) $(USER_COWSAY_UDEX) $(USER_DATE_UDEX) $(USER_FILETOOLS_UDEX) $(USER_CAT_UDEX) $(USER_DIAGNOSTICS_UDEX) $(USER_MOUNT_UDEX) $(USER_SAVE_UDEX) $(USER_MUTATION_UDEX)
 	$(PYTHON) tools/build_d71.py --stage0 $(STAGE0_BIN) \
-		--stage1 $(STAGE1_BIN) --kernel $(KERNEL_BIN) --z80 $(Z80_BIN) \
+		--stage1 $(U36_DIR)/stage1.bin --kernel $(KERNEL_BIN) --z80 $(Z80_BIN) \
 		--boot-delivery $(BOOT_DELIVERY_BIN) \
 		--crt0 $(CRT0_BIN) --probe $(PROBE_BIN) \
 		--map $(KERNEL_MAP) \
@@ -2721,12 +2724,12 @@ clean:
 
 help:
 	@printf '%s\n' \
-		'make            Build both CPU scaffolds and the RASM smoke image' \
+		'make            Build UDEKS, the three boot disks and the SCHEDOVR U36 ROM' \
 		'make 8502       Build the freestanding 8502 scaffold' \
 		'make z80        Build the SDCC Z80 worker scaffold' \
 		'make z80-asm    Build the standalone RASM smoke image' \
-		'make boot       Build the native autoboot D64/D71 images in build/boot' \
-		'make publish-boot  Refresh the checked-in build/udeks.d64/.d71/.d81 and checksums' \
+		'make boot       Build the D64/D71/D81 and matching 32 KiB U36 ROM in build/boot' \
+		'make publish-boot  Refresh the published boot disks, SCHEDOVR ROM and checksums' \
 		'make panic-probe  Build the bad-descriptor panic qualification D71' \
 		'make framebuffer-assets  Pack the VDC boot-splash source artwork' \
 		'make user-sources  Compile staged user-program C sources' \
@@ -2757,3 +2760,35 @@ help:
 		'make check      Run host-side tests' \
 		'make doctor     Report missing build tools' \
 		'make clean      Remove compiler outputs; preserve published disks and worktrees'
+
+# Optional primary-ROM comparison build.
+.PHONY: u36-rom
+u36-rom: $(U36_DIR)/udeks-u36.rom
+$(U36_DIR):
+	mkdir -p $@
+$(U36_DIR)/stage0.sector $(U36_DIR)/primary.packed &: $(BOOT_D64) tools/pack_u36.py tools/build_d71.py | $(U36_DIR)
+	$(PYTHON) tools/pack_u36.py $(BOOT_D64) $(U36_DIR)/stage0.sector $(U36_DIR)/primary.packed
+$(U36_DIR)/entry.o: src/boot/u36.s $(U36_DIR)/stage0.sector $(U36_DIR)/primary.packed
+	$(CA65) --cpu 6502 -o $@ $<
+$(U36_DIR)/udeks-u36.rom: $(U36_DIR)/entry.o cfg/u36.cfg
+	$(LD65) -C cfg/u36.cfg -m $(U36_DIR)/u36.map -o $@ $<
+
+# The standard disk loader and ROM consume the same finalized bank-1 payload.
+# The diagnostic disks above still select their own native stage 1 and bootfs.
+.PHONY: u36-schedovr
+u36-schedovr: boot $(addprefix $(U36_DIR)/schedovr.,d64 d71 d81) $(U36_DIR)/udeks-schedovr.rom
+$(U36_DIR)/schedovr.packed $(U36_DIR)/schedovr-id.inc &: $(SCHEDULER_OVERLAY_PAYLOAD) $(USER_BOOTFS) tools/u36_schedovr.py tools/build_storage.py tools/pack_u36.py | $(U36_DIR)
+	$(PYTHON) tools/u36_schedovr.py $(SCHEDULER_OVERLAY_PAYLOAD) $(USER_BOOTFS) $(U36_DIR)/schedovr.packed $(U36_DIR)/schedovr-id.inc
+$(U36_DIR)/schedovr-entry.o: src/boot/u36.s $(U36_DIR)/schedovr.packed $(U36_DIR)/schedovr-id.inc
+	$(CA65) --cpu 6502 -D U36_SCHEDOVR -I $(U36_DIR) -o $@ $<
+$(BOOT_ROM): $(U36_DIR)/schedovr-entry.o cfg/u36.cfg | $(BUILD_BOOT)
+	$(LD65) -C cfg/u36.cfg -D __U36_SCRATCH__=0x0c00 -m $(U36_DIR)/schedovr.map -o $@ $<
+$(U36_DIR)/stage1.o: src/boot/stage1.s $(STAGE1_GATEWAY_BIN) $(SCHEDULER_OVERLAY_CONSTANTS) $(U36_DIR)/schedovr-id.inc
+	$(CA65) --cpu 6502 $(WINDOW_CACHE_ASFLAGS) -D U36_SCHEDOVR -I $(BUILD_8502) -I $(U36_DIR) -o $@ $<
+$(U36_DIR)/stage1.bin: $(U36_DIR)/stage1.o cfg/8502-stage1.cfg
+	$(LD65) -C cfg/8502-stage1.cfg -o $@ $<
+# Compatibility paths for existing emulator configs using the prototype target.
+$(U36_DIR)/schedovr.d%: $(BUILD_BOOT)/udeks.d%
+	cp $< $@
+$(U36_DIR)/udeks-schedovr.rom: $(BOOT_ROM)
+	cp $< $@

@@ -55,8 +55,8 @@ make check      # host-side unit and utility checks; no target compiler needed
 make 8502       # build build/8502/udeks-8502.bin and .prg
 make z80        # build build/z80/udeks-z80.bin through SDCC
 make z80-asm    # build the independent RASM smoke image
-make boot       # build build/boot/udeks.d64, .d71 and .d81 for native C128 boot
-make publish-boot  # explicitly refresh checked-in build/udeks.d64/.d71/.d81 + SHA256SUMS
+make boot       # build the three native disks and the SCHEDOVR U36 ROM in build/boot/
+make publish-boot  # refresh the four distribution files and SHA256SUMS
 make panic-probe  # build a non-release D71 that injects descriptor failure
 make placement-check  # verify the real linker-map placement budget (reference container)
 make task-poll-policy  # cc65 compile-only event-wait reference policy; not linked
@@ -127,10 +127,10 @@ or VICE configured with drive 8 type **1581**. See [D81 format and tests](D81.md
 Do not select this format for a Pi1541 configured as a 1541.
 
 The repository's downloadable snapshots are `build/udeks.d64`,
-`build/udeks.d71` and `build/udeks.d81`, with provenance in [build/README.md](../build/README.md).
+`build/udeks.d71` and `build/udeks.d81`, plus `build/udeks-schedovr.rom`, with provenance in [build/README.md](../build/README.md).
 They are deliberately separate from fresh outputs under `build/boot/` so
 an experiment or fault-injection build does not silently replace a published
-image. Only the three snapshots, their README and SHA256SUMS are tracked;
+image. Only these four files, their README and SHA256SUMS are tracked;
 all other build contents and nested worktrees remain ignored.
 
 After building and qualifying the normal images in my-distrobox:
@@ -142,7 +142,7 @@ sha256sum -c SHA256SUMS
 ```
 
 Update image provenance and link the qualification evidence, then commit the
-three disks and checksum file together. `publish-boot` copies the normal build
+three disks, ROM and checksum file together. `publish-boot` copies the normal build
 and generates checksums; it is not itself a hardware/emulator qualification.
 Do not publish a `WINDOW_CACHE=0` or other experimental configuration as the
 accepted baseline without its own validation. `make clean` removes named
