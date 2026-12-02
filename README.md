@@ -37,6 +37,12 @@ extraction, not yet a general-purpose module loader.
 
 ## Download and boot
 
+Every standard build ships a 32 KiB `SCHEDOVR` ROM for the C128 U36 socket.
+With the ROM installed, both displays switch to black on yellow at power-on.
+A matching disk prints `SCHEDOVR FROM U36` when it selects the ROM. The same
+disk boots on a stock C128 with an empty socket. [U36 boot guide](docs/U36-BOOT.md)
+
+
 The current downloads include writable root, file commands, the sprite editor
 (D71/D81), disk-loaded timekeeping, and scheduled native console programs
 including `cat`. The
@@ -47,24 +53,18 @@ The [qualification record](bench/results/2026-10-07-storage-acceptance/README.md
 includes the hardware acceptance. The VICE 1581 mid-write-ejection run remains
 unqualified, but the [equivalent 1986 test now passes](bench/results/2026-10-07-storage-eject-1986/README.md).
 
-Published baseline snapshots, 2026-10-09. Ordinary `make boot` builds these
-three formats from the current source; the newer packed-bitmap/REU demo is
-linked below and is not yet part of these download snapshots:
+The standard distribution includes three CBM DOS images and their matching ROM.
 
-| Image | Use |
+| Download | Use |
 | --- | --- |
-| [Download D64](build/udeks.d64?raw=true) | 1541-compatible drives and Pi1541; also VICE and 1986. Omits only `xsprdef`. |
-| [Download D71](build/udeks.d71?raw=true) | A 1571-compatible drive or emulator configured for D71; all apps. |
-| [Download D81](build/udeks.d81?raw=true) | A 1581-compatible drive or emulator configured for D81; all apps. |
+| [D64](build/udeks.d64?raw=true) | 1541 or Pi1541. Omits the optional sprite editor. |
+| [D71](build/udeks.d71?raw=true) | 1571 drive or emulator. Includes the sprite editor. |
+| [D81](build/udeks.d81?raw=true) | 1581 drive or emulator. Includes the sprite editor. |
+| [SCHEDOVR U36 ROM](build/udeks-schedovr.rom?raw=true) | Optional internal function ROM for use with any disk in this table. |
 
-See [checksums](build/SHA256SUMS), [provenance](build/README.md) and
-[qualification and limits](bench/results/2026-10-09-native-console-files/README.md).
-VICE qualifies native console/file operation on D64/D81; native 1986 qualifies
-D64/1571 console, graphical input and clock dragging. The earlier
-[disk-service qualification](bench/results/2026-10-09-default-time/README.md)
-remains recorded separately. These checks do not establish new physical-C128
-acceptance. All are ordinary CBM DOS disk images. Local builds go to `build/boot/`;
-publishing into `build/udeks.*` is a separate, explicit step.
+The primary kernel, shell and startup services still load from device 8.
+If the ROM fingerprint differs from the disk's, the loader reads the disk's
+own `SCHEDOVR`. [Distribution checksums](build/SHA256SUMS) · [Build and test record](build/README.md)
 
 1. Select/mount the image as device **8**.
 2. Start in native C128 mode with the **80-column VDC display** enabled.
@@ -302,13 +302,10 @@ make check
 make boot
 ```
 
-Fresh build outputs are `build/boot/udeks.d64`, `build/boot/udeks.d71` and
-`build/boot/udeks.d81`.
-The older copies at `build/udeks.d64` and `build/udeks.d71` are deliberately
-published snapshots: ordinary builds do not replace them. The current test
-downloads above instead point to immutable qualification artifacts.
-After qualification, `make publish-boot` refreshes those copies and their
-checksums. See the [publication procedure](docs/BUILDING.md#publishing-disk-images).
+Both `make` and `make boot` produce `udeks.d64`, `udeks.d71`, `udeks.d81`
+and `udeks-schedovr.rom` under `build/boot/`. After qualification,
+`make publish-boot` copies all four to `build/` and refreshes the download
+checksums. [Publication procedure](docs/BUILDING.md#publishing-disk-images)
 
 ## Documents
 
